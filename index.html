@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Payal 💖</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    background:
+        linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+        url('payal.jpg') no-repeat center center/cover;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+}
+
+/* Main container */
+.container{
+    position:relative;
+    z-index:2;
+    animation:fadeIn 2s ease-in-out;
+}
+
+h1{
+    font-size:32px;
+    margin-bottom:20px;
+}
+
+button{
+    padding:12px 25px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    margin:10px;
+    transition:0.3s;
+}
+
+#yesBtn{
+    background:#ff4d6d;
+    color:white;
+}
+
+#yesBtn:hover{
+    transform:scale(1.1);
+}
+
+#noBtn{
+    background:gray;
+    color:white;
+    position:absolute;
+}
+
+.popup{
+    display:none;
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    background:rgba(0,0,0,0.85);
+    padding:30px;
+    border-radius:20px;
+    z-index:3;
+    animation:fadeIn 1s ease-in-out;
+    width:90%;
+    max-width:420px;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;transform:translate(-50%,-60%);}
+    to{opacity:1;transform:translate(-50%,-50%);}
+}
+
+/* Floating Hearts */
+.heart{
+    position:absolute;
+    font-size:22px;
+    animation:float 6s linear infinite;
+}
+
+@keyframes float{
+    0%{transform:translateY(100vh);opacity:1;}
+    100%{transform:translateY(-10vh);opacity:0;}
+}
+
+/* Birds */
+.bird{
+    position:absolute;
+    font-size:26px;
+    animation:fly 18s linear infinite;
+}
+
+@keyframes fly{
+    0%{left:-10%;}
+    100%{left:110%;}
+}
+
+/* Sparkle Cursor */
+.sparkle{
+    position:absolute;
+    pointer-events:none;
+    font-size:16px;
+    animation:sparkleFade 1s linear forwards;
+}
+
+@keyframes sparkleFade{
+    0%{opacity:1;transform:scale(1);}
+    100%{opacity:0;transform:scale(2);}
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+<source src="music.mp3" type="audio/mp3">
+</audio>
+
+<div class="container">
+    <h1>Hey Payal 🥰</h1>
+    <button onclick="showPoem()">Tap Me 😘</button>
+</div>
+
+<div class="popup" id="poemBox">
+    <p>
+    Nothing spectacular not a storm <br>
+    Just simple safe quiet and warm <br>
+    And if you are free tomorrow for a while <br>
+    I'd love to sit and see you for a while 💖 <br><br>
+    Will you go on a date with me Payal tomorrow? 🥰
+    </p>
+    <br>
+    <button onclick="showProposal()">Continue 💕</button>
+</div>
+
+<div class="popup" id="proposalBox">
+    <h2>Will you go on a date with me tomorrow Payal? 😘🥰</h2>
+    <br>
+    <button id="yesBtn" onclick="celebrate()">YES 💖</button>
+    <button id="noBtn">NO 🙈</button>
+</div>
+
+<script>
+
+/* Show Poem */
+function showPoem(){
+    document.getElementById("poemBox").style.display="block";
+}
+
+/* Show Proposal */
+function showProposal(){
+    document.getElementById("proposalBox").style.display="block";
+}
+
+/* YES Celebration */
+function celebrate(){
+    launchConfetti();
+    setTimeout(()=>{
+        alert("YAYYYY 🥰💖 See you tomorrow Payal 😘");
+    },1000);
+}
+
+/* NO Button Runs Away */
+const noBtn=document.getElementById("noBtn");
+noBtn.addEventListener("mouseover",()=>{
+    noBtn.style.top=Math.random()*window.innerHeight+"px";
+    noBtn.style.left=Math.random()*window.innerWidth+"px";
+});
+
+/* Floating Hearts */
+setInterval(()=>{
+    const heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="💖";
+    heart.style.left=Math.random()*100+"vw";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+},400);
+
+/* Birds */
+for(let i=0;i<3;i++){
+    const bird=document.createElement("div");
+    bird.className="bird";
+    bird.innerHTML="🕊️";
+    bird.style.top=Math.random()*50+"%";
+    document.body.appendChild(bird);
+}
+
+/* Sparkle Cursor */
+document.addEventListener("mousemove",(e)=>{
+    const sparkle=document.createElement("div");
+    sparkle.className="sparkle";
+    sparkle.innerHTML="✨";
+    sparkle.style.left=e.pageX+"px";
+    sparkle.style.top=e.pageY+"px";
+    document.body.appendChild(sparkle);
+    setTimeout(()=>sparkle.remove(),1000);
+});
+
+/* Confetti */
+function launchConfetti(){
+    for(let i=0;i<100;i++){
+        const conf=document.createElement("div");
+        conf.style.position="absolute";
+        conf.style.width="8px";
+        conf.style.height="8px";
+        conf.style.backgroundColor="hsl("+Math.random()*360+",100%,50%)";
+        conf.style.top="50%";
+        conf.style.left="50%";
+        conf.style.borderRadius="50%";
+        conf.style.zIndex="5";
+        document.body.appendChild(conf);
+
+        const angle=Math.random()*2*Math.PI;
+        const velocity=Math.random()*300;
+
+        conf.animate([
+            {transform:"translate(0,0)",opacity:1},
+            {transform:`translate(${Math.cos(angle)*velocity}px,${Math.sin(angle)*velocity}px)`,opacity:0}
+        ],{
+            duration:2000,
+            easing:"ease-out"
+        });
+
+        setTimeout(()=>conf.remove(),2000);
+    }
+}
+
+</script>
+document.addEventListener("click", function() {
+  document.getElementById("bgMusic").play();
+}, { once: true });
+</script>
+
+</body>
+</html>
